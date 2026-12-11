@@ -35,26 +35,53 @@ if (!window.L) {
   radar.addTo(map);
   let marker;
   let accuracyCircle;
+  // Permission does not guarantee the browser can determine a position.
+  // Keep exact coordinates in memory; never log or send them to a location API.
   function locate() {
+    if (locateButton.disabled) return;
     if (!navigator.geolocation || !window.isSecureContext) {
-      locationStatus.textContent = 'Location requires a supported browser and HTTPS or localhost.';
+      locationStatus.textContent = 'Location requires a supported browser and HTTPS.';
       return;
     }
     locateButton.disabled = true;
+    locateButton.textContent = 'Locating…';
     locationStatus.textContent = 'Requesting location…';
-    navigator.geolocation.getCurrentPosition(({coords}) => {
+
+    function finish() {
+      locateButton.disabled = false;
+      locateButton.textContent = 'My location';
+    }
+
+    function success({coords}) {
       const point = [coords.latitude, coords.longitude];
       if (marker) marker.setLatLng(point);
       else marker = L.circleMarker(point, {radius:7, color:'white', weight:2, fillColor:'#1689ff', fillOpacity:1}).addTo(map);
       if (accuracyCircle) accuracyCircle.setLatLng(point).setRadius(coords.accuracy);
       else accuracyCircle = L.circle(point, {radius:coords.accuracy, color:'#1689ff', fillOpacity:.12, weight:1}).addTo(map);
-      map.setView(point, 8);
-      locationStatus.textContent = 'Location shown on map.';
-      locateButton.disabled = false;
-    }, () => {
-      locationStatus.textContent = 'Location unavailable. Pan the map or try again.';
-      locateButton.disabled = false;
-    }, {enableHighAccuracy:false, timeout:12000, maximumAge:60000});
+      // Center on the returned position and avoid false precision for coarse fixes.
+      map.invalidateSize({pan:false});
+      map.setView(point, coords.accuracy > 50000 ? 6 : 8);
+      const accuracy = coords.accuracy >= 1000
+        ? (coords.accuracy / 1000).toFixed(1) + ' km'
+        : Math.round(coords.accuracy) + ' m';
+      locationStatus.textContent = 'Located (accuracy ±' + accuracy + ').';
+      finish();
+    }
+
+    function failure(error) {
+      const messages = {
+        1: 'Location denied (1). Check browser and OS permissions.',
+        2: 'Position unavailable (2). Check OS location services or try another browser.',
+        3: 'Location timed out (3). Tap My location to retry.'
+      };
+      locationStatus.textContent = messages[error.code] || 'Location unavailable. Pan manually or retry.';
+      console.warn('Geolocation failed:', error.code, error.message);
+      finish();
+    }
+
+    navigator.geolocation.getCurrentPosition(success, failure, {
+      enableHighAccuracy:false, timeout:30000, maximumAge:60000
+    });
   }
   locateButton.addEventListener('click', locate);
   // Prompt on opening; a denied permission does not prevent normal map use.
