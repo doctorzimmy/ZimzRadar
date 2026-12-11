@@ -1,4 +1,4 @@
-/* ZimzRadar 0.1 — current radar proof of concept, not a validated forecast. */
+/* ZimzRadar 0.1.2 — current radar proof of concept, not a validated forecast. */
 'use strict';
 const status = document.getElementById('status');
 const locationStatus = document.getElementById('location-status');
@@ -33,6 +33,8 @@ if (!window.L) {
   basemap.on('loading', () => {mapError = false;});
   basemap.on('tileerror', () => {mapError = true; report();});
   radar.addTo(map);
+  // iOS Home Screen web apps can have separate permission state from Safari.
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let marker;
   let accuracyCircle;
   // Permission does not guarantee the browser can determine a position.
@@ -70,7 +72,7 @@ if (!window.L) {
 
     function failure(error) {
       const messages = {
-        1: 'Location denied (1). Check browser and OS permissions.',
+        1: standalone ? 'Location denied (1) in installed app. You can still pan and zoom.' : 'Location denied (1). Check browser and OS permissions.',
         2: 'Position unavailable (2). Check OS location services or try another browser.',
         3: 'Location timed out (3). Tap My location to retry.'
       };
@@ -84,8 +86,9 @@ if (!window.L) {
     });
   }
   locateButton.addEventListener('click', locate);
-  // Prompt on opening; a denied permission does not prevent normal map use.
-  locate();
+  // Test explicit user interaction for installed web apps; do not prompt during launch.
+  if (standalone) locationStatus.textContent = 'Tap My location to center the radar.';
+  else locate();
   window.addEventListener('offline', report);
   window.addEventListener('online', () => { radar.redraw(); });
   // Refresh only in foreground. Respect upstream HTTP caching; no bulk requests.
