@@ -1,0 +1,9 @@
+:root{color-scheme:dark; font-family:system-ui,sans-serif; background:#142831;color:#f5f8fa;}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));}
+h1{font-size:1.25rem;margin:0} small{font-size:.7rem;color:#b5c5ce}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 12px;background:#264651;border:1px solid #64818d;border-radius:10px;color:white;cursor:pointer}
+#map{flex:1;min-height:100px;background:#243640;}
+footer{font-size:.82rem;line-height:1.4;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));}
+.note,.links{color:#b9cbd3} a{color:#9cddff} .leaflet-control-attribution a{color:#12628d}
