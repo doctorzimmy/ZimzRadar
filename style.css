@@ -7,3 +7,12 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 12px;background:
 #map{flex:1;min-height:100px;background:#243640;}
 footer{font-size:.82rem;line-height:1.4;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));}
 .note,.links{color:#b9cbd3} a{color:#9cddff} .leaflet-control-attribution a{color:#12628d}
+
+/* Keep diagnostics visible on small and large screens. */
+header{flex-wrap:wrap;flex-shrink:0}
+.location-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
+#location-status{font-size:.8rem;color:#d2e2e9;overflow-wrap:anywhere;flex:1;min-width:100px;text-align:right}
+#location-status:empty{display:none}
+#locate{flex-shrink:0}
+footer{flex-shrink:0}
+#map{min-height:0;flex:1 1 0}
