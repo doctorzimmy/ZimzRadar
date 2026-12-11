@@ -1,6 +1,6 @@
 # START HERE — ZimzRadar
 
-Last updated: 2026-12-11. Version: 0.1.1, location diagnostic prototype.
+Last updated: 2026-12-11. Version: 0.1.2, standalone location experiment.
 
 ## Mission
 
@@ -10,7 +10,7 @@ A cross-platform, ad-free, minimalist radar viewer inspired by Intellicast, with
 
 Static HTML/CSS/JavaScript, Leaflet 1.9.4, OpenStreetMap basemap and IEM NEXRAD current imagery. Geolocation is opt-in via browser permission; the default view is continental US. The service worker caches only the app shell, not weather or map tiles. Location stays in browser memory. No backend, analytics, accounts, or API keys.
 
-User confirmed GitHub Pages deployment and visible radar in desktop Firefox. Location permission was granted but the map did not recenter; root cause remains unverified. Version 0.1.1 exposes browser geolocation error codes in the header, allows a 30-second acquisition timeout, and reports approximate accuracy on success. Retest desktop and iPhone. No comprehensive live integration or iPhone testing has been completed. No historical or forecast animation exists yet. Current-tile mode does not establish observation age; the app explicitly says so. Do not describe this as a finished radar application.
+User confirmed GitHub Pages deployment and visible radar in desktop Firefox. Location permission was granted but the map did not recenter; root cause remains unverified. Version 0.1.1 exposes browser geolocation error codes in the header, allows a 30-second acquisition timeout, and reports approximate accuracy on success. Owner confirmed location and automatic zoom work in iPhone Safari after permissions were corrected; installed Home Screen PWA returns error 1 and has no separate Location Services entry. Version 0.1.2 detects standalone mode and waits for a direct My location tap instead of requesting on launch; Safari retains automatic acquisition. This is an unverified workaround, not a confirmed WebKit fix. Retest with a clean Home Screen installation. Managed desktop Firefox remains denied. No comprehensive integration testing has been completed. No historical or forecast animation exists yet. Current-tile mode does not establish observation age; the app explicitly says so. Do not describe this as a finished radar application.
 
 ## Next work, in order
 
