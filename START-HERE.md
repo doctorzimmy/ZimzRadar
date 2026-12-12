@@ -1,6 +1,6 @@
 # START HERE — ZimzRadar
 
-Last updated: 2026-12-12. Version: 0.2.1, compact observed radar interface.
+Last updated: 2026-12-12. Version: 0.3, experimental FutureCast.
 
 ## Mission
 
@@ -15,6 +15,10 @@ User confirmed GitHub Pages deployment and visible radar in desktop Firefox. Loc
 ## v0.2.1 handoff
 
 Owner confirmed two-hour playback works on iPhone and provided screenshots of ZimzRadar (06:30 CST mosaic) and NWS (06:27 CST) showing similar precipitation patterns. This is qualitative, local validation only. v0.2.1 shrinks header/footer, replaces location text button with a 44px crosshair, moves successful location accuracy and explanatory links into an accessible information panel, hides routine status boilerplate, and retains visible offline, stale, missing metadata and tile failure warnings. Historical frames remain labeled archive requests. Legend uses interpolated sample colors from the IEM N0Q lookup table (−20 to 70 dBZ); map opacity changes apparent color. ResizeObserver updates Leaflet layout when control heights change. Existing radar endpoints, frame count, playback timing and location request policy unchanged. Device testing pending; next milestone FutureCast after owner approves compact interface.
+
+## v0.3 handoff
+
+IEM HRRR documentation and live JSON schema verified: model_init_utc, forecast_minute=1080, model_forecast_utc. FutureCast uses explicit REFD tile URLs pinned to one run; next 12 UTC quarter-hours after device now, not initialization. Four-hour maximum model age is a conservative app policy, not a provider guarantee. Past is default; Future and All enable only with usable metadata. Latest restores Past and refreshes. Existing observed endpoints and load-aware tile swap retained. Forecast label is blue; same dBZ palette per IEM documentation. Forecast fields may jump at observed/model transition; no interpolation or blending yet. Test live metadata age, CORS, forecast tiles and modes on iPhone. A stale or unavailable feed must not disable observed radar. No full browser test performed by assistant.
 
 ## Next work, in order
 
