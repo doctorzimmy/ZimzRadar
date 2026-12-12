@@ -14,7 +14,9 @@ Just radar.
 
 ---
 
-**A CheapSkate Software project** (provisional developer branding).
+**A TightWad Software project** (provisional developer branding).
+
+[Our corporate manifesto: Maximizing consumer surplus since 2026.](docs/TIGHTWAD-MANIFESTO.md)
 
 ## Project status
 
