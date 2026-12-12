@@ -1,6 +1,6 @@
 # START HERE — ZimzRadar
 
-Last updated: 2026-12-12. Version: 0.3.0, feature-complete field-testing baseline. Provisional developer branding: CheapSkate Software.
+Last updated: 2026-12-12. Version: 0.3.0, feature-complete field-testing baseline. Provisional developer branding: TightWad Software.
 
 ## Mission
 
@@ -22,7 +22,7 @@ IEM HRRR documentation and live JSON schema verified: model_init_utc, forecast_m
 
 ## Field-testing freeze (December 12, 2026)
 
-Owner reports v0.3.0 works perfectly and authorizes locking down the working baseline. No application code, data sources, interface, pricing or privacy changes are included in this documentation milestone. Preserve main for field use; conduct future experiments on separate branches. Do not add features without an identified need. Record observed issues with device/browser, local time and time zone, mode, frame valid time, model initialization when relevant, and expected versus actual behavior. Evaluate forecast skill against subsequent observations; user acceptance is not a forecast accuracy guarantee. No precipitation-type classification or alternative rain/snow palettes are planned. CheapSkate Software is a working brand, not a registered entity or cleared trademark. Native distribution and pricing remain undecided.
+Owner reports v0.3.0 works perfectly and authorizes locking down the working baseline. No application code, data sources, interface, pricing or privacy changes are included in this documentation milestone. Preserve main for field use; conduct future experiments on separate branches. Do not add features without an identified need. Record observed issues with device/browser, local time and time zone, mode, frame valid time, model initialization when relevant, and expected versus actual behavior. Evaluate forecast skill against subsequent observations; user acceptance is not a forecast accuracy guarantee. No precipitation-type classification or alternative rain/snow palettes are planned. TightWad Software is a working brand, not a registered entity or cleared trademark. Native distribution and pricing remain undecided.
 
 ## Prior roadmap (deferred; not a work queue)
 
@@ -58,3 +58,5 @@ For Pages: Settings → Pages → Deploy from a branch → main → /(root) → 
 ## Development standards
 
 Keep provider-specific code isolated; use explicit UTC timestamps and local time for display. Document nontrivial decisions. Never silently replace missing imagery with a clear-sky frame. Distinguish download time from observation time. No bulk prefetch of public map tiles. Keep credentials out of source. Update this handoff after each milestone. License selection is pending owner approval; do not assume third-party imagery is covered by the eventual code license.
+
+Corporate branding and philosophy: [TightWad Software manifesto](docs/TIGHTWAD-MANIFESTO.md). Native pricing remains undecided; the manifesto's nominal recurring fee provision is a possible future policy, not a change to the free PWA or the currently approved project constitution.
