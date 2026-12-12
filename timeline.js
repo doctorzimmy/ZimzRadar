@@ -17,12 +17,16 @@ window.installRadarTimeline = function installRadarTimeline(map, basemap, L) {
     ui['frame-time'].textContent = describe(shown);
     const parts = [];
     if (!navigator.onLine) parts.push('Offline — radar may be outdated.');
-    if (notice) parts.push(notice);
+    // Loading is already represented by the displayed frame label and controls.
+    if (notice && !notice.startsWith('Loading ')) parts.push(notice);
     if (mapError) parts.push('Some map tiles failed.');
     if (anchor !== null && verified && Date.now() - anchor > STALE) parts.push('Latest reported mosaic is stale (' + Math.round((Date.now()-anchor)/60000) + ' min old).');
     if (!verified) parts.push('Latest mosaic timestamp unavailable.');
-    if (shown && !shown.live && !shown.confirmed) parts.push('Requested mosaic time; archive availability not independently verified.');
-    ui.status.textContent = parts.join(' ') || 'Observed radar · US coverage. Missing data can look clear.';
+    // Historical requests remain explicitly labeled Archive request in the frame heading;
+    // the information panel explains the verification limitation.
+    ui.status.textContent = parts.join(' ');
+    // Preserve a visible loading indicator without expanding the footer each frame.
+    ui['frame-time'].setAttribute('aria-busy', String(!!pending));
   }
   function controls() {
     const ready = frames.length > 0;
