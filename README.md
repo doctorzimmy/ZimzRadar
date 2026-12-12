@@ -16,7 +16,7 @@ Just radar.
 
 ## Project status
 
-Version 0.1.2 — PWA prototype deployed via GitHub Pages; desktop radar display confirmed by the project owner. iPhone Safari location and zoom confirmed; installed Home Screen location remains unresolved. Version 0.1.2 tests tap-initiated location in standalone mode. The prototype requests a current radar layer and includes an interactive map and optional location access. Historical animation, FutureCast, and verified observation timestamps are planned, not implemented.
+Version 0.2.0 — first observed-radar animation prototype, with 25 selectable frames, play/pause, a two-hour history window and latest-frame control. Desktop radar and iPhone Safari location were previously confirmed; use a Safari home-screen shortcut (Open as Web App off) for working location. Standalone iOS geolocation remains deferred. Latest mosaic metadata is attempted; archive times are requested timestamps, not independently verified observations. Live integration and iPhone animation tests are pending. FutureCast is not yet implemented.
 
 ## The plan
 
