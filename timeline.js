@@ -21,6 +21,7 @@ window.installRadarTimeline = function installRadarTimeline(map, basemap, L) {
     const parts = [];
     if (forecastNotice) parts.push(forecastNotice);
     if (shown?.forecast && Date.now()-shown.init > MAX_MODEL_AGE) parts.push('Forecast model is stale.');
+    if (shown?.forecast && shown.time <= Date.now()) parts.push('Forecast valid time has passed; tap Latest to refresh.');
     ui['frame-time'].classList.toggle('forecast-frame', !!shown?.forecast);
     ui['model-detail'].textContent = modelInit === null ? 'FutureCast model unavailable.' : 'HRRR initialized ' + format(modelInit) + '. Forecast reflectivity is modeled, not observed; storm locations may differ.';
     if (!navigator.onLine) parts.push('Offline — radar may be outdated.');
@@ -146,6 +147,9 @@ window.installRadarTimeline = function installRadarTimeline(map, basemap, L) {
   }
   function switchMode(m, latest=false) {
     if(m!=='past' && !forecast.length) return;
+    if(m!=='past' && (Date.now()-forecast[0].init>MAX_MODEL_AGE || forecast[0].time<=Date.now()) && mode==='past') {
+      forecast=[]; modelInit=null; forecastNotice='Refreshing expired FutureCast; tap Future when ready.'; controls(); report(); refreshForecast(true); return;
+    }
     stop(); clearTimeout(scrubTimer); cancelPending();
     mode=m;
     frames=m==='past' ? observed : m==='future' ? forecast : observed.concat(forecast);
@@ -222,7 +226,7 @@ window.installRadarTimeline = function installRadarTimeline(map, basemap, L) {
   });
   ui.previous.addEventListener('click', () => {stop();clearTimeout(scrubTimer);select(index-1);});
   ui.next.addEventListener('click', () => {stop();clearTimeout(scrubTimer);select(index+1);});
-  ui.latest.addEventListener('click', () => {switchMode('past',true);refresh();refreshForecast();});
+  ui.latest.addEventListener('click', () => {switchMode('past',true);refresh(true);refreshForecast(true);});
   basemap.on('loading', () => {mapError=false;});
   basemap.on('tileerror', () => {mapError=true;report();});
   window.addEventListener('offline', () => {stop();report();});
