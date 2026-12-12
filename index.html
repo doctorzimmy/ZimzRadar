@@ -11,14 +11,20 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="timeline.js"></script>
   <script defer src="radar.js"></script>
 </head>
 <body>
-  <header><h1>ZimzRadar <small>0.1.2</small></h1><div class="location-controls"><span id="location-status" role="status" aria-live="polite"></span><button id="locate" type="button">My location</button></div></header>
+  <header><h1>ZimzRadar <small>0.2</small></h1><div class="location-controls"><span id="location-status" role="status" aria-live="polite"></span><button id="locate" type="button">My location</button></div></header>
   <main id="map" aria-label="Interactive radar map"></main>
   <footer>
+    <section class="radar-controls" aria-label="Radar animation">
+      <div class="frame-heading"><strong id="frame-time">Connecting to radar…</strong><span id="frame-position"></span></div>
+      <input id="timeline" aria-label="Radar frame" type="range" min="0" max="24" step="1" value="24" disabled>
+      <div class="timeline-labels"><span>−2 hours</span><span>−1 hour</span><span>Latest</span></div>
+      <div class="playback"><button id="previous" type="button" disabled aria-label="Previous frame">◀</button><button id="play" type="button" disabled aria-pressed="false">Play</button><button id="next" type="button" disabled aria-label="Next frame">▶</button><button id="latest" type="button" disabled>Latest</button></div>
+    </section>
     <div id="status" role="status">Connecting to radar…</div>
-    <div class="note">Observed layer · age unverified · US coverage</div>
     <div class="links"><a href="https://radar.weather.gov/">Official NWS radar</a> · <a href="docs/PRIVACY.md">Privacy</a></div>
   </footer>
 </body>
