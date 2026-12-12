@@ -16,7 +16,7 @@ Just radar.
 
 ## Project status
 
-Version 0.2.1 — compact radar interface: crosshair location control, information panel, N0Q dBZ legend, reduced header/footer and visible data warnings. Owner confirmed v0.2 two-hour playback and iPhone Safari geolocation; screenshots showed a recent metadata timestamp and close qualitative agreement with NWS imagery near Hattiesburg. This is not comprehensive validation. Standalone iOS geolocation remains deferred; use Safari home-screen shortcut with Open as Web App off. v0.2.1 device testing pending. FutureCast is not yet implemented.
+Version 0.3 — experimental HRRR FutureCast: Past (25 observed slots), Future (12 forecast slots), and All (37 slots). The default remains Past; Latest returns to observed radar. Forecast frames use one explicit model run and future quarter-hour valid times relative to the device clock. Metadata endpoint and schema verified externally; tile rendering, browser CORS, freshness and iPhone playback need testing. Standalone iOS location remains deferred; Safari shortcut works. No change to pricing or manifesto.
 
 ## The plan
 
