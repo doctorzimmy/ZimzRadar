@@ -16,4 +16,6 @@
 - Success means obtaining useful radar information quickly, not maximizing screen time.
 - One consistent reflectivity palette for observations and modeled forecasts. No precipitation-type classification, rain/snow toggle, or unrelated weather layers.
 - v0.3.0 is the owner-accepted field-testing baseline as of December 12, 2026. Freeze feature development; address demonstrated defects or material reliability, accuracy, privacy or security issues. Keep experimental work separate from the field baseline.
-- CheapSkate Software is provisional developer branding only. No claim of business registration, trademark clearance or Apple approval. Preserve the original README manifesto.
+- TightWad Software is provisional developer branding only. No claim of business registration, trademark clearance or Apple approval. Preserve the original README manifesto.
+
+Corporate branding and philosophy: [TightWad Software manifesto](TIGHTWAD-MANIFESTO.md). Native pricing remains undecided; the manifesto's nominal recurring fee provision is a possible future policy, not a change to the free PWA or the currently approved project constitution.
