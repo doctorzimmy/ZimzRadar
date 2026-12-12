@@ -14,11 +14,13 @@ Just radar.
 
 ---
 
+**A CheapSkate Software project** (provisional developer branding).
+
 ## Project status
 
-Version 0.3 — experimental HRRR FutureCast: Past (25 observed slots), Future (12 forecast slots), and All (37 slots). The default remains Past; Latest returns to observed radar. Forecast frames use one explicit model run and future quarter-hour valid times relative to the device clock. Metadata endpoint and schema verified externally; tile rendering, browser CORS, freshness and iPhone playback need testing. Standalone iOS location remains deferred; Safari shortcut works. No change to pricing or manifesto.
+**Version 0.3.0 — feature-complete field-testing baseline, accepted by the owner on December 12, 2026.** Past (25 observed slots), Future (12 modeled slots), and All (37 slots) are implemented. Owner reports v0.3.0 works perfectly; this is user acceptance, not comprehensive cross-platform testing or forecast-skill validation. Development is frozen during ordinary field use. Only demonstrated defects or material reliability, privacy, security, or accuracy issues justify changes. Standalone iOS location remains deferred; the Safari shortcut works.
 
-## The plan
+## Implemented scope
 
 - Open directly to a zoomable radar map centered on your location, if permitted.
 - Animate the previous two hours of observed radar.
