@@ -158,8 +158,9 @@ window.installRadarTimeline = function installRadarTimeline(map, basemap, L) {
     select(index===COUNT-1 ? 0 : index);
   });
   ui.timeline.addEventListener('input', () => {
+    const requested = Number(ui.timeline.value);
     stop(); cancelPending(); clearTimeout(scrubTimer);
-    index = Number(ui.timeline.value); controls();
+    index = requested; controls();
     scrubTimer = setTimeout(() => select(index), 150);
   });
   ui.previous.addEventListener('click', () => {stop();clearTimeout(scrubTimer);select(index-1);});
