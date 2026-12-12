@@ -1,6 +1,6 @@
 /* Cache the application shell only. Never store external weather/map imagery. */
-const CACHE = 'zimzradar-shell-v0.1.2';
-const SHELL = ['./', './index.html', './style.css', './radar.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'zimzradar-shell-v0.2.0';
+const SHELL = ['./', './index.html', './style.css', './radar.js', './timeline.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('zimzradar-shell-') && key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener('fetch', event => {
