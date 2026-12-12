@@ -15,6 +15,10 @@ Validate current response, XYZ orientation, zoom limits and actual mosaic time b
 - https://mesonet.agron.iastate.edu/ogc/
 - https://www.ncei.noaa.gov/products/radar/next-generation-weather-radar
 
+## Reflectivity legend
+
+v0.2.1 uses sampled RGB values from the official composite_n0q lookup table: https://mesonet.agron.iastate.edu/GIS/rasters.php?rid=2 . The compact gradient interpolates selected values from −20 to 70 dBZ (not the entire native −32 to 90 dBZ range). Radar opacity and basemap affect perceived colors; dBZ is reflectivity, not direct rainfall rate. Keep this palette tied to the observed product and recheck if changing providers.
+
 ## Forecast reflectivity
 
 IEM HRRR documentation: https://mesonet.agron.iastate.edu/GIS/model.phtml
