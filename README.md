@@ -16,7 +16,7 @@ Just radar.
 
 ## Project status
 
-Version 0.2.0 — first observed-radar animation prototype, with 25 selectable frames, play/pause, a two-hour history window and latest-frame control. Desktop radar and iPhone Safari location were previously confirmed; use a Safari home-screen shortcut (Open as Web App off) for working location. Standalone iOS geolocation remains deferred. Latest mosaic metadata is attempted; archive times are requested timestamps, not independently verified observations. Live integration and iPhone animation tests are pending. FutureCast is not yet implemented.
+Version 0.2.1 — compact radar interface: crosshair location control, information panel, N0Q dBZ legend, reduced header/footer and visible data warnings. Owner confirmed v0.2 two-hour playback and iPhone Safari geolocation; screenshots showed a recent metadata timestamp and close qualitative agreement with NWS imagery near Hattiesburg. This is not comprehensive validation. Standalone iOS geolocation remains deferred; use Safari home-screen shortcut with Open as Web App off. v0.2.1 device testing pending. FutureCast is not yet implemented.
 
 ## The plan
 
