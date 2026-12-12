@@ -1,8 +1,22 @@
-/* ZimzRadar 0.2 — map and location controller. */
+/* ZimzRadar 0.2.1 — map and location controller. */
 'use strict';
 const status = document.getElementById('status');
 const locationStatus = document.getElementById('location-status');
 const locateButton = document.getElementById('locate');
+const infoButton = document.getElementById('info');
+const infoPanel = document.getElementById('info-panel');
+const locationDetail = document.getElementById('location-detail');
+infoButton.addEventListener('click', () => {
+  infoPanel.hidden = !infoPanel.hidden;
+  infoButton.setAttribute('aria-expanded', String(!infoPanel.hidden));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !infoPanel.hidden) {
+    infoPanel.hidden = true;
+    infoButton.setAttribute('aria-expanded', 'false');
+    infoButton.focus();
+  }
+});
 const PROVIDERS = Object.freeze({
   map: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 });
@@ -15,6 +29,8 @@ if (!window.L) {
     maxZoom: 15, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   window.installRadarTimeline(map, basemap, L);
+  // Header/footer warnings change available map height; keep Leaflet aligned.
+  if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize({pan:false})).observe(map.getContainer());
   // iOS Home Screen web apps can have separate permission state from Safari.
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let marker;
@@ -28,12 +44,12 @@ if (!window.L) {
       return;
     }
     locateButton.disabled = true;
-    locateButton.textContent = 'Locating…';
+    locateButton.setAttribute('aria-busy', 'true');
     locationStatus.textContent = 'Requesting location…';
 
     function finish() {
       locateButton.disabled = false;
-      locateButton.textContent = 'My location';
+      locateButton.removeAttribute('aria-busy');
     }
 
     function success({coords}) {
@@ -48,7 +64,9 @@ if (!window.L) {
       const accuracy = coords.accuracy >= 1000
         ? (coords.accuracy / 1000).toFixed(1) + ' km'
         : Math.round(coords.accuracy) + ' m';
-      locationStatus.textContent = 'Located (accuracy ±' + accuracy + ').';
+      locationDetail.textContent = 'Located (accuracy ±' + accuracy + ').';
+      locationStatus.textContent = '';
+      map.invalidateSize({pan:false});
       finish();
     }
 
@@ -59,6 +77,7 @@ if (!window.L) {
         3: 'Location timed out (3). Tap My location to retry.'
       };
       locationStatus.textContent = messages[error.code] || 'Location unavailable. Pan manually or retry.';
+      locationDetail.textContent = locationStatus.textContent;
       console.warn('Geolocation failed:', error.code, error.message);
       finish();
     }
