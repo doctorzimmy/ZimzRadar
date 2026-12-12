@@ -1,6 +1,6 @@
 # START HERE — ZimzRadar
 
-Last updated: 2026-12-11. Version: 0.2.0, observed radar animation prototype.
+Last updated: 2026-12-12. Version: 0.2.1, compact observed radar interface.
 
 ## Mission
 
@@ -11,6 +11,10 @@ A cross-platform, ad-free, minimalist radar viewer inspired by Intellicast, with
 Static HTML/CSS/JavaScript, Leaflet 1.9.4, OpenStreetMap basemap and IEM NEXRAD current imagery. Geolocation is opt-in via browser permission; the default view is continental US. The service worker caches only the app shell, not weather or map tiles. Location stays in browser memory. No backend, analytics, accounts, or API keys.
 
 User confirmed GitHub Pages deployment and visible radar in desktop Firefox. Location permission was granted but the map did not recenter; root cause remains unverified. Version 0.1.1 exposes browser geolocation error codes in the header, allows a 30-second acquisition timeout, and reports approximate accuracy on success. Owner confirmed location and automatic zoom work in iPhone Safari after permissions were corrected; installed Home Screen PWA returns error 1 and has no separate Location Services entry. Version 0.1.2 detects standalone mode and waits for a direct My location tap instead of requesting on launch; Safari retains automatic acquisition. This is an unverified workaround, not a confirmed WebKit fix. Retest with a clean Home Screen installation. Managed desktop Firefox remains denied. No comprehensive integration testing has been completed. The owner verified that a home-screen shortcut with Open as Web App OFF opens Safari and locates successfully. Standalone permission remains denied even with site Location Allow and tap-initiated requests; defer it. v0.2 adds timeline.js, 25 five-minute slots spanning two hours relative to the latest reported mosaic, load-aware playback, pause, previous/next, scrubbing, and Latest. Latest timestamp metadata is attempted from IEM; if unavailable the current live layer remains usable and archive requests use a conservative nominal anchor. Only the latest metadata timestamp is confirmed when available; individual historical frames are labeled requested times. Tile errors/timeouts stop playback and preserve a clearly labeled previous frame. No bulk prefetch; browser HTTP cache only. Test metadata CORS, historical tile retrieval, pan/zoom, frame errors, stale warnings, and Safari playback on a physical phone. FutureCast is not yet implemented. Do not describe this as a finished radar application.
+
+## v0.2.1 handoff
+
+Owner confirmed two-hour playback works on iPhone and provided screenshots of ZimzRadar (06:30 CST mosaic) and NWS (06:27 CST) showing similar precipitation patterns. This is qualitative, local validation only. v0.2.1 shrinks header/footer, replaces location text button with a 44px crosshair, moves successful location accuracy and explanatory links into an accessible information panel, hides routine status boilerplate, and retains visible offline, stale, missing metadata and tile failure warnings. Historical frames remain labeled archive requests. Legend uses interpolated sample colors from the IEM N0Q lookup table (−20 to 70 dBZ); map opacity changes apparent color. ResizeObserver updates Leaflet layout when control heights change. Existing radar endpoints, frame count, playback timing and location request policy unchanged. Device testing pending; next milestone FutureCast after owner approves compact interface.
 
 ## Next work, in order
 
