@@ -26,3 +26,32 @@ footer{flex-shrink:0}
 button:disabled{opacity:.45;cursor:default}
 #status{font-size:.75rem;color:#d2e2e9;min-height:1.2em}
 @media (max-width:600px){header{gap:5px;padding-bottom:6px} h1{font-size:1.05rem}.location-controls{gap:5px} #location-status{order:2;flex-basis:100%;text-align:right;font-size:.7rem}footer{padding-top:5px}.frame-heading{font-size:.82rem}.playback{gap:6px}}
+
+/* v0.2.1: maximize the map; preserve accessible 44px touch targets. */
+header{gap:4px;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+header h1{font-size:1.05rem}
+.header-actions{display:flex;gap:2px;margin-left:auto}
+.icon-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;border-radius:8px}
+.icon-button:focus-visible{outline:2px solid #9cddff}
+#location-status{flex:0 0 100%;min-width:0;text-align:left;font-size:.72rem;line-height:1.2;padding:0 0 4px}
+#location-status:empty,#status:empty{display:none}
+footer{position:relative;padding:4px max(8px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.frame-heading{font-size:.82rem}
+#timeline{height:22px;margin:0}
+.playback{margin:2px 0 3px}
+.playback button{padding:3px 12px}
+.legend{display:flex;align-items:flex-start;gap:8px;font-size:.67rem;color:#d2e2e9}
+.legend-scale{flex:1;min-width:0}
+.legend-ramp{height:7px;border-radius:2px;background:linear-gradient(to right,#9b975b 0%,#cfd2b4 11.111%,#9098b4 22.222%,#415b9e 32.222%,#60b4d4 38.889%,#43d67e 44.444%,#11d518 46.111%,#0b840e 55.556%,#095e09 60.556%,#ffe200 66.667%,#ff8000 76.667%,#ff0000 77.222%,#710000 87.222%,#ffffff 87.778%,#ffeaff 88.889%,#f960fa 94.444%,#a400f7 100%)}
+.legend-labels{position:relative;height:13px;font-size:.65rem}
+.legend-labels span{position:absolute;transform:translateX(-50%)}
+.legend-labels span:nth-child(1){left:0;transform:none}
+.legend-labels span:nth-child(2){left:22.222%}
+.legend-labels span:nth-child(3){left:44.444%}
+.legend-labels span:nth-child(4){left:66.667%}
+.legend-labels span:nth-child(5){left:88.889%}
+.legend-labels span:nth-child(6){right:0;transform:none}
+#status{min-height:0;font-size:.72rem;color:#ffd394}
+#info-panel{position:absolute;bottom:100%;left:8px;right:8px;max-width:480px;margin-left:auto;z-index:1100;background:#142831;border:1px solid #64818d;border-radius:10px;padding:12px;max-height:45dvh;overflow:auto;box-shadow:0 3px 12px #0006}
+#info-panel p{margin:6px 0}
+#info-panel[hidden]{display:none}
