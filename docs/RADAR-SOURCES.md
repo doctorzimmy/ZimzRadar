@@ -8,7 +8,7 @@ Iowa Environmental Mesonet (IEM), Iowa State University, mosaics NOAA/NWS NEXRAD
 https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png
 ```
 
-Validate current response, XYZ orientation, zoom limits and actual mosaic time before production. A successful tile request alone does not prove that data is fresh or that all radar sites are reporting. Archive/WMS-T is documented for N0R; investigate timestamped N0Q support before choosing the history endpoint. Avoid arbitrary cache-busting and tile prefetch.
+Validate current response, XYZ orientation, zoom limits and actual mosaic time before production. A successful tile request alone does not prove that data is fresh or that all radar sites are reporting. For v0.2 use the documented timestamped N0Q mosaic tiles `https://mesonet.agron.iastate.edu/c/tile.py/1.0.0/ridge::USCOMP-N0Q-YYYYMMDDHHMM/{z}/{x}/{y}.png` (UTC, five-minute slots, stable cache). Latest metadata candidate: `https://mesonet.agron.iastate.edu/data/gis/images/4326/USCOMP/n0q_0.json` (`valid` or `meta.valid`). Direct endpoint checks were unavailable in the development environment; browser CORS, returned schema, and individual archived tile validity remain to be tested. Fall back to the existing live alias and nominal historical slots if metadata fails, explicitly labeling unverified times. Never equate transparent tiles with verified clear skies. Avoid arbitrary cache-busting and bulk tile prefetch.
 
 - https://mesonet.agron.iastate.edu/GIS/radview.phtml
 - https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/
